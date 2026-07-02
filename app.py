@@ -3,6 +3,7 @@ from pymongo import MongoClient
 from bson.objectid import ObjectId
 from datetime import datetime
 import hashlib
+import os
 
 app = Flask(__name__)
 app.secret_key = "boardgame_secret_key_2026"
@@ -713,4 +714,5 @@ def api_players():
     return jsonify(list(users_col.find(filt, {"password":0,"_id":0})))
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
